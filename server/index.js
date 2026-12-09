@@ -20,20 +20,17 @@ app.use(
     origin: "http://localhost:5173",
     methods: ["GET", "POST"],
     credentials: true,
-  })
+  }),
 );
-
 
 let activeUsers = [];
 
 io.on("connection", (socket) => {
   console.log(`User Connected: ${socket.id}`);
 
- 
   activeUsers.push(socket.id);
   io.emit("User_Connected", activeUsers);
 
- 
   socket.on("join_room", (room) => {
     socket.join(room);
     console.log(`User ${socket.id} joined room ${room}`);
@@ -41,8 +38,6 @@ io.on("connection", (socket) => {
 
   socket.on("message", ({ message, room }) => {
     if (room) {
-      
-      
       socket.to(room).emit("receive_message", { message, sender: socket.id });
       console.log(`Message sent to room ${room}: ${message}`);
     } else {
@@ -55,10 +50,10 @@ io.on("connection", (socket) => {
   // Handle user disconnect
   socket.on("disconnect", () => {
     console.log(`User Disconnected: ${socket.id}`);
- 
+
     activeUsers = activeUsers.filter((id) => id !== socket.id);
 
-    io.emit("User_Connected", activeUsers); 
+    io.emit("User_Connected", activeUsers);
   });
 });
 

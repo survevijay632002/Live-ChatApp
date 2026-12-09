@@ -9,7 +9,7 @@ app.use(status());
 app.use(express.json());
 
 fs.createReadStream("./sample.txt").pipe(
-  zlib.createGzip().pipe(fs.createWriteStream("./sample.zip"))
+  zlib.createGzip().pipe(fs.createWriteStream("./sample.zip")),
 );
 
 app.get("/", (req, res) => {
